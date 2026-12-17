@@ -61,4 +61,4 @@ Aplicación web desarrollada en **Next.js 15 (React 19 + TypeScript + Tailwind C
 ## URL de Producción
 
 - **Producción (Vercel):** `[PEGAR_URL_VERCEL_AQUI]`
-- **Repositorio GitHub:** `[PEGAR_URL_GITHUB_AQUI]`
+- **Repositorio GitHub:** https://github.com/bmcastillo-guerrero/nuam-calificaciones-next
