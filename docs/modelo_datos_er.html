@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modelo Relacional y Seguridad RLS · nuam Exchange (TIHV43)</title>
+  <style>
+    @page { size: landscape; margin: 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 18px 24px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #ea580c;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .hdr h1 { font-size: 18px; color: #0b1f3a; }
+    .hdr span { font-size: 12px; color: #475569; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .tbl {
+      border: 1.5px solid #0b1f3a;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+      font-size: 11px;
+    }
+    .tbl-head {
+      background: #0b1f3a;
+      color: #ffffff;
+      padding: 6px 10px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rls {
+      background: #10b981;
+      color: #052e16;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .tbl ul { list-style: none; padding: 6px 10px; }
+    .tbl li { padding: 2.5px 0; border-bottom: 1px dashed #cbd5e1; display: flex; justify-content: space-between; gap: 6px; }
+    .tbl li:last-child { border-bottom: none; }
+    .pk { color: #b91c1c; font-weight: 700; }
+    .fk { color: #0369a1; font-weight: 700; }
+    .type { color: #64748b; font-family: Consolas, monospace; font-size: 10px; }
+    .rel-box {
+      margin-top: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .rel-box strong { color: #0b1f3a; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>Modelo Relacional de Datos (3FN) y Seguridad RLS — nuam Exchange</h1>
+      <span>Supabase PostgreSQL 15 · Proyecto Integrado TIHV43 · Sección V-IEC-N4-P2-C1</span>
+    </div>
+    <span>8 Tablas · RLS Activo en 100%</span>
+  </div>
+
+  <div class="grid">
+    <div class="tbl">
+      <div class="tbl-head"><span>corredoras</span><span class="rls">RLS</span></div>
+      <ul>
+        <li><span><span class="pk">PK</span> id</span><span class="type">uuid</span></li>
+        <li><span>codigo (UQ)</span><span class="type">varchar(20)</span></li>
+        <li><span>rut (UQ)</span><span class="type">varchar(12)</span></li>
+        <li><span>nombre</span><span class="type">varchar(120)</span></li>
+        <li><span>activa</span><span class="type">boolean</span></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <div class="tbl-head"><span>perfiles_usuario</span><span class="rls">RLS</span></div>
+      <ul>
+        <li><span><span class="pk">PK/FK</span> id (auth.users)</span><span class="type">uuid</span></li>
+        <li><span>email (UQ)</span><span class="type">varchar(255)</span></li>
+        <li><span>nombre_completo</span><span class="type">varchar(120)</span></li>
+        <li><span>rol (CORREDOR / ADMIN)</span><span class="type">text</span></li>
+        <li><span><span class="fk">FK</span> corredora_id</span><span class="type">uuid</span></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <div class="tbl-head"><span>mercados</span><span class="rls">RLS</span></div>
+      <ul>
+        <li><span><span class="pk">PK</span> codigo (AC/CF/FI/RF)</span><span class="type">varchar(4)</span></li>
+        <li><span>nombre</span><span class="type">varchar(100)</span></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <div class="tbl-head"><span>columnas_dj</span><span class="rls">RLS</span></div>
+      <ul>
+        <li><span><span class="pk">PK</span> numero (8..37)</span><span class="type">smallint</span></li>
+        <li><span>descripcion</span><span class="type">varchar(250)</span></li>
+        <li><span>en_base_calculo</span><span class="type">boolean</span></li>
+        <li><span>en_tope_suma</span><span class="type">boolean</span></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <div class="tbl-head"><span>lotes_carga</span><span class="rls">RLS</span></div>
+      <ul>
+        <li><span><span class="pk">PK</span> id</span><span class="type">uuid</span></li>
+        <li><span><span class="fk">FK</span> corredora_id</span><span class="type">uuid</span></li>
+        <li><span><span class="fk">FK</span> usuario_id</span><span class="type">uuid</span></li>
+        <li><span>tipo / estado</span><span class="type">text</span></li>
+        <li><span>archivo_nombre</span><span class="type">varchar(255)</span></li>
+        <li><span>lineas_ok / error</span><span class="type">integer</span></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <div class="tbl-head"><span>calificaciones</span><span class="rls">RLS</span></div>
+      <ul>
+        <li><span><span class="pk">PK</span> id</span><span class="type">uuid</span></li>
+        <li><span><span class="fk">FK</span> corredora_id (null=Bolsa)</span><span class="type">uuid</span></li>
+        <li><span><span class="fk">FK</span> mercado_codigo</span><span class="type">varchar(4)</span></li>
+        <li><span><span class="fk">FK</span> lote_id</span><span class="type">uuid</span></li>
+        <li><span>origen / tipo_dj / metodo</span><span class="type">text</span></li>
+        <li><span>ejercicio / instrumento</span><span class="type">int / varchar</span></li>
+        <li><span>secuencia_evento (&gt;10000)</span><span class="type">bigint</span></li>
+        <li><span>dividendo / estado</span><span class="type">numeric / text</span></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <div class="tbl-head"><span>calificacion_columnas</span><span class="rls">RLS + TRG</span></div>
+      <ul>
+        <li><span><span class="pk">PK</span> id</span><span class="type">bigint</span></li>
+        <li><span><span class="fk">FK</span> calificacion_id</span><span class="type">uuid</span></li>
+        <li><span><span class="fk">FK</span> columna_numero (8..37)</span><span class="type">smallint</span></li>
+        <li><span>monto</span><span class="type">numeric(20,4)</span></li>
+        <li><span>factor (0..1, 8 dec.)</span><span class="type">numeric(9,8)</span></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <div class="tbl-head"><span>log_auditoria</span><span class="rls">RLS APPEND</span></div>
+      <ul>
+        <li><span><span class="pk">PK</span> id</span><span class="type">uuid</span></li>
+        <li><span><span class="fk">FK</span> corredora_id</span><span class="type">uuid</span></li>
+        <li><span><span class="fk">FK</span> usuario_id</span><span class="type">uuid</span></li>
+        <li><span>usuario_email / rol</span><span class="type">varchar</span></li>
+        <li><span>accion / entidad</span><span class="type">text</span></li>
+        <li><span>detalle</span><span class="type">jsonb</span></li>
+        <li><span>creado_en</span><span class="type">timestamptz</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rel-box">
+    <strong>Relaciones y Cardinalidad:</strong>
+    corredoras (1) ──&lt; (N) perfiles_usuario ·
+    corredoras (1) ──&lt; (N) lotes_carga ·
+    corredoras (0..1) ──&lt; (N) calificaciones ·
+    mercados (1) ──&lt; (N) calificaciones ·
+    lotes_carga (0..1) ──&lt; (N) calificaciones ·
+    calificaciones (1) ──&lt; (N) calificacion_columnas ·
+    columnas_dj (1) ──&lt; (N) calificacion_columnas ·
+    corredoras (0..1) ──&lt; (N) log_auditoria.
+    <br/>
+    <strong>Trigger de Integridad:</strong> <code>trg_validar_tope_factores</code> garantiza en BD que <code>SUM(factor)</code> para columnas 8 al 16 ≤ 1.00000000.
+    <strong>Aislamiento RLS:</strong> <code>CORREDOR_BOLSA</code> solo ve y edita su <code>corredora_id</code> (+ referencias <code>SISTEMA</code>); <code>ADMIN_BOLSA</code> administra globalmente.
+  </div>
+</body>
+</html>

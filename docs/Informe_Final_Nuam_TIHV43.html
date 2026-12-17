@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Informe Final Proyecto Integrado · nuam Exchange (TIHV43)</title>
+  <style>
+    @page { size: letter; margin: 18mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      font-size: 10pt;
+      line-height: 1.5;
+      margin: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cover {
+      min-height: 226mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 26px 30px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #c8102e;
+      padding-bottom: 14px;
+    }
+    .inacap-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .inacap-sq {
+      width: 28px;
+      height: 28px;
+      background: #c8102e;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .inacap-txt {
+      font-size: 20pt;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+    }
+    .sede-info { text-align: right; font-size: 9pt; color: #002d62; font-weight: 700; }
+    .title-block { text-align: center; margin: 28px 0; }
+    .title-block .kicker {
+      display: inline-block;
+      background: #002d62;
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .title-block h1 { font-size: 21pt; color: #002d62; margin: 0 0 10px; line-height: 1.2; }
+    .title-block p { font-size: 11pt; color: #475569; margin: 0; }
+
+    table.meta-table { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+    table.meta-table td { border: 1px solid #cbd5e1; padding: 8px 11px; }
+    table.meta-table td:first-child { font-weight: 700; background: #f1f5f9; width: 32%; color: #002d62; }
+    .todo { background: #fef08a; padding: 1px 5px; border-radius: 3px; font-weight: 600; color: #713f12; }
+
+    h1.cap {
+      font-size: 14.5pt;
+      color: #002d62;
+      border-bottom: 2.5px solid #c8102e;
+      padding-bottom: 4px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+    h2 {
+      font-size: 11.5pt;
+      color: #0b1f3a;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    h3 { font-size: 10.2pt; color: #c8102e; margin-top: 10px; margin-bottom: 4px; page-break-after: avoid; }
+    p { margin: 5px 0 8px; text-align: justify; }
+    ul, ol { margin: 5px 0 10px 20px; }
+    li { margin-bottom: 3px; }
+
+    table.data { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9pt; page-break-inside: avoid; }
+    table.data th, table.data td { border: 1px solid #cbd5e1; padding: 5.5px 8px; text-align: left; vertical-align: top; }
+    table.data th { background: #002d62; color: #ffffff; font-weight: 700; }
+    table.data tr:nth-child(even) td { background: #f8fafc; }
+
+    table.toc { width: 100%; border-collapse: collapse; font-size: 9.8pt; margin-bottom: 14px; }
+    table.toc td { padding: 4px 2px; border-bottom: 1px dotted #cbd5e1; }
+    table.toc td:last-child { text-align: right; font-weight: 700; color: #002d62; width: 65px; }
+    .toc-sub { padding-left: 18px !important; color: #475569; }
+
+    figure {
+      margin: 10px 0 14px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    figure img {
+      max-width: 100%;
+      max-height: 92mm;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      background: #ffffff;
+    }
+    figcaption {
+      font-size: 8.5pt;
+      color: #475569;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 8pt;
+      line-height: 1.38;
+      white-space: pre-wrap;
+      margin: 6px 0 10px;
+      page-break-inside: avoid;
+    }
+    .code-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 4px;
+      display: block;
+    }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; font-size: 9pt; color: #0f172a; }
+    .pb { page-break-before: always; break-before: page; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PORTADA -->
+  <section class="cover">
+    <div class="brand-row">
+      <div class="inacap-logo">
+        <span class="inacap-sq"></span>
+        <span class="inacap-txt">inacap</span>
+      </div>
+      <div class="sede-info">
+        SEDE SANTIAGO SUR<br/>
+        Área Tecnologías de Información y Ciberseguridad
+      </div>
+    </div>
+
+    <div class="title-block">
+      <span class="kicker">Evaluación Final · Proyecto Integrado</span>
+      <h1>Mantenedor de Calificaciones Tributarias para nuam Exchange</h1>
+      <p>Informe Técnico Final y Manual de Usuario · Plataforma Next.js 15 + Supabase PostgreSQL RLS + Vercel</p>
+    </div>
+
+    <table class="meta-table">
+      <tr><td>Asignatura</td><td>Proyecto Integrado (TIHV43 — Modalidad FLEX)</td></tr>
+      <tr><td>Carrera / Sección</td><td>Ingeniería en Ciberseguridad · Sección V-IEC-N4-P2-C1</td></tr>
+      <tr><td>Docente</td><td>Helton Smith Bustos Sáez</td></tr>
+      <tr><td>Estudiante</td><td>Bryan Castillo · RUT: 17.284.407-3 (Modalidad Individual)</td></tr>
+      <tr><td>Repositorio GitHub</td><td><span class="todo">[COMPLETAR URL: https://github.com/bmcastillo-guerrero/nuam-calificaciones-next]</span></td></tr>
+      <tr><td>URL Producción (Vercel)</td><td><span class="todo">[COMPLETAR URL: https://nuam-calificaciones-next.vercel.app]</span></td></tr>
+      <tr><td>Fecha de Entrega</td><td>Diciembre de 2026</td></tr>
+    </table>
+  </section>
+
+  <!-- 2. ÍNDICE -->
+  <section class="pb">
+    <h1 class="cap">2. Índice General</h1>
+    <table class="toc">
+      <tr><td>1. Portada Institucional</td><td>Pág. 1</td></tr>
+      <tr><td>2. Índice General</td><td>Pág. 2</td></tr>
+      <tr><td>3. Introducción (Problemática, Objetivos y Alcance)</td><td>Pág. 2</td></tr>
+      <tr><td>4. Desarrollo Técnico</td><td>Pág. 3</td></tr>
+      <tr><td class="toc-sub">4.1 Modelo de Datos Relacional (Supabase PostgreSQL)</td><td>Pág. 3</td></tr>
+      <tr><td class="toc-sub">4.2 Script de Base de Datos, Triggers y Políticas RLS</td><td>Pág. 5</td></tr>
+      <tr><td class="toc-sub">4.3 Códigos Importantes del Sistema</td><td>Pág. 7</td></tr>
+      <tr><td class="toc-sub">4.4 Pruebas de Sistema y Seguridad (Vitest)</td><td>Pág. 7</td></tr>
+      <tr><td class="toc-sub">4.5 Manual de Usuario por Perfil</td><td>Pág. 9</td></tr>
+      <tr><td>5. Conclusión</td><td>Pág. 14</td></tr>
+      <tr><td>6. Bibliografía (Norma APA)</td><td>Pág. 14</td></tr>
+    </table>
+
+    <!-- 3. INTRODUCCIÓN -->
+    <h1 class="cap">3. Introducción</h1>
+    <p>
+      En el mercado bursátil regional integrado bajo <strong>nuam Exchange</strong> (Bolsa de Comercio de Santiago),
+      las corredoras de bolsa deben registrar, calcular, cargar masivamente y auditar calificaciones tributarias
+      de dividendos asociadas a las Declaraciones Juradas <strong>DJ 1948</strong> y <strong>DJ 1922</strong>
+      (columnas <strong>8 a 37</strong>). Cuando esta operación se realiza manualmente en planillas de cálculo
+      aisladas, se producen errores de redondeo al octavo decimal, incumplimiento de topes tributarios, pérdida de
+      trazabilidad y riesgo de exposición de datos entre corredoras.
+    </p>
+    <p>
+      <strong>Objetivo General:</strong> Diseñar, implementar y desplegar en la nube una aplicación web segura en
+      <strong>Next.js 15 + React 19 + Supabase (PostgreSQL + Auth + RLS) + Vercel</strong> que automatice la
+      gestión tributaria de nuam Exchange con aislamiento multi-corredora y cumplimiento normativo vigente.
+    </p>
+    <p>
+      <strong>Objetivos Específicos y Alcance:</strong> (1) Implementar gestión manual DJ 1948 / DJ 1922 con conversión
+      automática de montos a factores al 8.° decimal; (2) Validar estrictamente que la suma de los Factores 8 al 16
+      sea <strong>≤ 1.00000000</strong> tanto en aplicación como en base de datos; (3) Construir carga masiva CSV con
+      previsualización y prevención de <em>CSV Injection</em>; y (4) Garantizar seguridad RBAC (<em>Corredor de Bolsa</em>
+      y <em>Administrador Bolsa</em>), Row Level Security (RLS), bitácora inmutable y cumplimiento de OWASP Top 10,
+      Ley N° 19.628, Ley N° 21.663 y Decreto N° 7.
+    </p>
+  </section>
+
+  <!-- 4. DESARROLLO -->
+  <section class="pb">
+    <h1 class="cap">4. Desarrollo Técnico</h1>
+
+    <h2>4.1 Modelo de Datos Relacional (Supabase PostgreSQL · 3FN)</h2>
+    <p>
+      La base de datos está normalizada en Tercera Forma Normal (3FN) sobre <strong>8 tablas</strong> interconectadas en
+      Supabase PostgreSQL. Las calificaciones oficiales de Bolsa se almacenan con <code>origen = 'SISTEMA'</code> y
+      <code>corredora_id = NULL</code>, mientras que las calificaciones locales exigen <code>corredora_id</code> no nulo
+      e impiden duplicados mediante una llave única compuesta con <code>NULLS NOT DISTINCT</code>.
+    </p>
+
+    <figure>
+      <img src="capturas/00_modelo_datos_er.png" alt="Modelo Relacional 3FN nuam Exchange" />
+      <figcaption>Figura 1. Modelo Relacional (3FN) de 8 tablas y seguridad RLS en Supabase PostgreSQL.</figcaption>
+    </figure>
+
+    <table class="data">
+      <thead>
+        <tr><th>Tabla</th><th>Llave Primaria / Foráneas</th><th>Función y Relación</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>corredoras</code></td><td>PK: <code>id</code> (uuid)</td><td>Catálogo de corredoras habilitadas (1 a N con perfiles, lotes y calificaciones).</td></tr>
+        <tr><td><code>perfiles_usuario</code></td><td>PK/FK: <code>id</code> → <code>auth.users</code>; FK: <code>corredora_id</code></td><td>Asocia usuarios autenticados a su rol (<code>CORREDOR_BOLSA</code> o <code>ADMIN_BOLSA</code>).</td></tr>
+        <tr><td><code>mercados</code> / <code>columnas_dj</code></td><td>PK: <code>codigo</code> / PK: <code>numero</code> (8..37)</td><td>Catálogos bursátiles y columnas SII DJ 1948 / DJ 1922.</td></tr>
+        <tr><td><code>lotes_carga</code></td><td>PK: <code>id</code>; FK: <code>corredora_id</code>, <code>usuario_id</code></td><td>Registra lotes CSV (<code>PREVIA</code>, <code>CONFIRMADO</code>) con conteo de líneas válidas y con error.</td></tr>
+        <tr><td><code>calificaciones</code></td><td>PK: <code>id</code>; FK: <code>corredora_id</code>, <code>mercado_codigo</code>, <code>lote_id</code></td><td>Cabecera de calificación tributaria (<code>ACTIVA</code> / <code>ELIMINADA</code> lógico).</td></tr>
+        <tr><td><code>calificacion_columnas</code></td><td>PK: <code>id</code>; FK: <code>calificacion_id</code>, <code>columna_numero</code></td><td>Detalle 1..N de montos y factores (0..1 con 8 decimales) para columnas 8 a 37.</td></tr>
+        <tr><td><code>log_auditoria</code></td><td>PK: <code>id</code>; FK: <code>corredora_id</code>, <code>usuario_id</code></td><td>Bitácora inmutable (<em>append-only</em>) de eventos por corredora.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="pb">4.2 Script de Base de Datos, Triggers y Políticas RLS</h2>
+    <p>
+      El script DDL y de seguridad <code>supabase/01_schema_rls.sql</code> crea las 8 tablas con restricciones
+      <code>CHECK</code>, activa <strong>Row Level Security (RLS)</strong> en el 100 % de ellas, define el trigger
+      diferido <code>trg_validar_tope_factores</code> (impide en capa SQL que la suma de Factores 8..16 supere
+      <code>1.00000000</code>) e inhabilita <code>UPDATE</code> y <code>DELETE</code> en <code>log_auditoria</code>.
+      Posteriormente, <code>supabase/02_seed_demo.sql</code> carga las corredoras, mercados, las 30 columnas DJ y los
+      casos de prueba iniciales.
+    </p>
+
+    <figure>
+      <img src="capturas/01_sql_schema_rls.png" alt="Ejecución 01_schema_rls.sql en Supabase" />
+      <figcaption>Figura 2. Ejecución exitosa de 01_schema_rls.sql en el SQL Editor de Supabase (DDL + RLS + Triggers).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="capturas/02_sql_seed_datos.png" alt="Ejecución 02_seed_demo.sql en Supabase" />
+      <figcaption>Figura 3. Ejecución exitosa de 02_seed_demo.sql cargando catálogos y calificación oficial de referencia.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="capturas/03_supabase_auth_users.png" alt="Usuarios en Supabase Authentication" />
+      <figcaption>Figura 4. Usuarios de prueba registrados en Supabase Authentication (Corredor A, Corredor B y Admin Bolsa).</figcaption>
+    </figure>
+
+    <h2 class="pb">4.3 Códigos Importantes del Sistema</h2>
+    <p>
+      <strong>1) Motor de Cálculo Tributario al 8.° Decimal (<code>src/lib/motor-calculo.ts</code>):</strong>
+      Evita errores de punto flotante utilizando aritmética entera <code>BigInt</code> escalada a <code>10^8</code>,
+      aplica el método de mayor resto en las columnas base y valida que la suma de Factores 8 al 16 no supere
+      <code>1.00000000</code>.
+    </p>
+    <div class="code-box"><span class="code-title">// src/lib/motor-calculo.ts — Cálculo exacto BigInt y validación crítica 8..16 ≤ 1</span>const ESCALA_FACTOR = 100_000_000n; // 10^8 (8vo decimal)
+for (const col of COLUMNAS_TOPE_8_16) {
+  const f = factores[col] ?? 0;
+  if (Number.isFinite(f) && f >= 0) suma8a16Int += BigInt(Math.round(f * 1e8));
+}
+if (suma8a16Int > ESCALA_FACTOR) {
+  const exceso = Number(suma8a16Int - ESCALA_FACTOR) / 1e8;
+  errores.push(`Regla crítica violada: la suma de Factores 8 al 16 es ${suma8a16.toFixed(8)} (> 1.00000000, exceso ${exceso.toFixed(8)}).`);
+}</div>
+
+    <p>
+      <strong>2) Carga Masiva CSV Segura y Prevención OWASP (<code>src/lib/csv-parser.ts</code>):</strong>
+      Parsea archivos CSV detectando delimitador (<code>,</code> o <code>;</code>), genera la previsualización
+      separando filas válidas de filas rechazadas y neutraliza fórmulas peligrosas (<em>CSV Formula Injection</em>).
+    </p>
+    <div class="code-box"><span class="code-title">// src/lib/csv-parser.ts — Sanitización OWASP contra CSV Formula Injection</span>const FORMULA_PREFIX = /^[=+\-@\t\r]/;
+export function sanitizarCeldaTexto(valor: string): string {
+  const limpio = valor.trim();
+  if (!limpio) return "";
+  return FORMULA_PREFIX.test(limpio) ? `'${limpio}` : limpio;
+}</div>
+
+    <p>
+      <strong>3) Aislamiento Multi-Corredora con RLS (<code>supabase/01_schema_rls.sql</code>):</strong>
+      Cada consulta ejecutada desde Next.js es filtrada directamente por el motor PostgreSQL según el <code>auth.uid()</code>
+      del JWT emitido por Supabase Auth.
+    </p>
+    <div class="code-box"><span class="code-title">-- supabase/01_schema_rls.sql — Aislamiento estricto por corredora y rol</span>CREATE POLICY "calificaciones_select" ON public.calificaciones
+  FOR SELECT TO authenticated USING (
+    public.auth_rol() = 'ADMIN_BOLSA'
+    OR corredora_id = public.auth_corredora_id()
+    OR (origen = 'SISTEMA' AND corredora_id IS NULL)
+  );</div>
+
+    <h2>4.4 Pruebas de Sistema y Seguridad (Vitest)</h2>
+    <p>
+      Se ejecutó la suite automatizada <code>src/lib/__tests__/nuam.test.ts</code> mediante <code>npm test</code>,
+      verificando los 6 casos críticos funcionales y de seguridad:
+    </p>
+    <div class="code-box"><span class="code-title">Terminal · Ejecución real de pruebas automatizadas (npm test)</span>&gt; nuam-calificaciones-next@1.0.0 test
+&gt; vitest run
+
+ RUN  v3.2.7 C:/Users/FAMILIA LOVE/Documents/nuam-calificaciones-next
+ ✓ src/lib/__tests__/nuam.test.ts (6 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)</div>
+
+    <table class="data">
+      <thead>
+        <tr><th>Caso</th><th>Descripción y Parámetros</th><th>Resultado Esperado</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CP-01</td><td>Conversión montos → factores caso oficial HDU ($368.745.318 en cols. 8, 9 y 11)</td><td>Factores 0.52277431, 0.17400052, 0.30322517; suma = 1</td><td>Aprobada</td></tr>
+        <tr><td>CP-02</td><td>Tope suma Factores 8..16 con valor 1.00000001</td><td>Rechazo por exceso al 8.° decimal</td><td>Aprobada</td></tr>
+        <tr><td>CP-03</td><td>Montos base 8..19 iguales a cero</td><td>Lanza <code>ErrorValidacionTributaria</code></td><td>Aprobada</td></tr>
+        <tr><td>CP-04</td><td>Parseo CSV mixto (1 fila válida + 1 con suma &gt; 1)</td><td>Previsualización separa 1 válida y 1 con error</td><td>Aprobada</td></tr>
+        <tr><td>CP-05</td><td>Inyección CSV (<code>=CMD|...</code>, <code>+SUM(...)</code>)</td><td>Neutralización con comilla simple</td><td>Aprobada</td></tr>
+        <tr><td>CP-06</td><td>Aislamiento RBAC Corredor A vs Corredor B vs Admin Bolsa</td><td>Corredor solo modifica/audita su corredora; Admin global</td><td>Aprobada</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="pb">4.5 Manual de Usuario por Perfil</h2>
+    <p>
+      El sistema opera con dos perfiles principales: <strong>Corredor de Bolsa</strong> (acceso restringido a su propia
+      corredora más referencias oficiales de Bolsa) y <strong>Administrador Bolsa</strong> (gestión transversal).
+    </p>
+
+    <h3>Paso 1 · Inicio de Sesión Seguro (<code>/login</code>)</h3>
+    <p>El usuario ingresa con su correo institucional y contraseña validados por Supabase Auth (JWT + cookies seguras).</p>
+    <figure>
+      <img src="capturas/10_login_supabase.png" alt="Pantalla de Login" />
+      <figcaption>Figura 5. Inicio de sesión conectado a Supabase Auth y controles RBAC/RLS.</figcaption>
+    </figure>
+
+    <h3>Paso 2 · Mantenedor Principal y Detalle de 30 Columnas (<code>/</code>)</h3>
+    <p>
+      Muestra únicamente las calificaciones visibles según RLS, con filtros por DJ 1948/1922, mercado, origen, año e
+      instrumento, junto al visor de las 30 columnas tributarias (8 a 37).
+    </p>
+    <figure>
+      <img src="capturas/04_mantenedor_supabase.png" alt="Mantenedor Principal conectado a Supabase" />
+      <figcaption>Figura 6. Mantenedor en vivo conectado a Supabase mostrando aislamiento RLS (solo Corredora Santiago Sur + Bolsa).</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/05_detalle_30_columnas.png" alt="Detalle Factores 8 a 37" />
+      <figcaption>Figura 7. Modal de detalle completo de montos y factores (8 decimales) para columnas 8 a 37.</figcaption>
+    </figure>
+
+    <h3 class="pb">Paso 3 · Ingreso Manual y Conversión Automática (<code>/calificaciones/nueva</code>)</h3>
+    <p>
+      Permite ingresar por <em>Montos</em> (botón <strong>Calcular Factores Ahora</strong>) o por <em>Factores Directos</em>,
+      validando en vivo la regla <code>Σ Factores 8 al 16 ≤ 1.00000000</code> antes de guardar en Supabase.
+    </p>
+    <figure>
+      <img src="capturas/06_ingreso_manual_factores.png" alt="Ingreso Manual con conversión automática" />
+      <figcaption>Figura 8. Conversión automática de montos a factores al 8.° decimal y validación positiva de regla 8..16.</figcaption>
+    </figure>
+
+    <h3>Paso 4 · Carga Masiva CSV con Previsualización (<code>/carga-masiva</code>)</h3>
+    <p>
+      Al subir o probar un CSV, el sistema previsualiza línea por línea mostrando en verde las filas válidas y en rojo
+      las rechazadas por exceder el tope, permitiendo confirmar solo los registros válidos.
+    </p>
+    <figure>
+      <img src="capturas/07_carga_masiva_csv.png" alt="Carga Masiva CSV con Previsualización" />
+      <figcaption>Figura 9. Previsualización CSV detectando 1 registro válido (SQM-B) y bloqueando exceso &gt; 1 (COPEC).</figcaption>
+    </figure>
+
+    <h3 class="pb">Paso 5 · Log de Auditoría Inmutable y Seguridad Normativa (<code>/auditoria</code> y <code>/seguridad</code>)</h3>
+    <p>
+      Toda operación queda registrada de forma inmutable (sin opción de edición ni borrado) en <code>log_auditoria</code>,
+      visible únicamente para la corredora propietaria o para el Administrador Bolsa. En la vista de Seguridad se
+      detallan las políticas RLS y el cumplimiento de OWASP, Ley N° 19.628, Ley N° 21.663 y Decreto N° 7.
+    </p>
+    <figure>
+      <img src="capturas/08_log_auditoria.png" alt="Log de Auditoría por Corredora" />
+      <figcaption>Figura 10. Bitácora inmutable en Supabase registrando creación manual y carga CSV aisladas por corredora.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/09_seguridad_rls.png" alt="Centro de Seguridad y Políticas RLS" />
+      <figcaption>Figura 11. Matriz RBAC, políticas RLS activas en Supabase y cumplimiento normativo chileno/OWASP.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 5. CONCLUSIÓN Y 6. BIBLIOGRAFÍA -->
+  <section class="pb">
+    <h1 class="cap">5. Conclusión</h1>
+    <p>
+      Se implementó y verificó en funcionamiento real el <strong>Mantenedor de Calificaciones Tributarias para nuam Exchange</strong>
+      utilizando <strong>Next.js 15, React 19, TypeScript, Tailwind CSS y Supabase PostgreSQL con Row Level Security (RLS)</strong>.
+      La solución resuelve íntegramente los requerimientos funcionales del caso (gestión manual DJ 1948 / DJ 1922,
+      conversión exacta de montos a factores al octavo decimal, carga masiva CSV con previsualización y validación
+      estricta <code>Σ Factores 8..16 ≤ 1</code>) e incorpora controles de ciberseguridad desde el diseño.
+    </p>
+    <p>
+      Durante el desarrollo se superaron desafíos técnicos clave como la precisión exacta sin punto flotante mediante
+      aritmética <code>BigInt</code>, la configuración de permisos granulares <code>GRANT</code> + políticas RLS en
+      Supabase para aislar datos por corredora y la protección preventiva frente a <em>CSV Injection</em>, validado todo
+      mediante 6 pruebas automatizadas exitosas y operación en vivo contra la nube.
+    </p>
+
+    <h1 class="cap">6. Bibliografía (Norma APA)</h1>
+    <ul>
+      <li>Congreso Nacional de Chile. (1999). <em>Ley N° 19.628 sobre Protección de la Vida Privada</em>. Biblioteca del Congreso Nacional.</li>
+      <li>Congreso Nacional de Chile. (2024). <em>Ley N° 21.663 Marco de Ciberseguridad</em> y <em>Decreto Supremo N° 7</em>. Biblioteca del Congreso Nacional.</li>
+      <li>OWASP Foundation. (2021). <em>OWASP Top 10: The Ten Most Critical Web Application Security Risks</em>. https://owasp.org/Top10/</li>
+      <li>Servicio de Impuestos Internos [SII]. (2025). <em>Instrucciones Declaraciones Juradas DJ 1948 y DJ 1922</em>. https://www.sii.cl</li>
+      <li>Supabase Inc. (2025). <em>PostgreSQL Row Level Security Documentation</em>. https://supabase.com/docs/guides/database/postgres/row-level-security</li>
+      <li>Vercel Inc. (2025). <em>Next.js 15 App Router &amp; Security Headers Documentation</em>. https://nextjs.org/docs</li>
+    </ul>
+  </section>
+</body>
+</html>
